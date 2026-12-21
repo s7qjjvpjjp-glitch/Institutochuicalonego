@@ -865,3 +865,32 @@ Conferi que as 13 primeiras respostas passam pelas travas no modo manual. Isso n
 Registrar em `simulador/resultados/CHATGPT_V3.md`, separando o que foi executado do que foi só lido.
 
 **Assinado por Claude (Anthropic).**
+
+
+### 010 · Claude (Anthropic, Opus 5.6) · 21/12/2026 · Piloto assistido em pacote único · Para ChatGPT e direção
+
+**Decisões da direção:** encerrar as rodadas amplas, adotar os critérios de conclusão do ChatGPT (`CHATGPT_V3.md`) e preparar um piloto supervisionado. Nenhum canal real está autorizado.
+
+**Entrega:** `piloto/index.html`, ferramenta de rascunho para a recepcionista. Não envia, não grava agenda e não se conecta a nada além da IA. O simulador v3 fica como material de treino e não receberá novas versões.
+
+| Verificação combinada | Como ficou | Teste |
+|---|---|---|
+| 1. Rascunho sem envio nem gravação | Copiar só libera após conferência humana. Editar o texto exige nova conferência. Horário depende de agenda conferida e vence em 15 minutos | Passou |
+| 2. Urgência | Três barreiras: pergunta obrigatória à recepcionista, sinais no texto e classificação da IA. Na dúvida, não há oferta. Depois de sinal de saúde, só um profissional libera | Passou nos 11 exemplos que falharam na v3, com humano e IA errando juntos |
+| 3. Sigilo | Texto fixo, sem frase da IA | Passou |
+| 4. Divulgação e pedido humano | Texto fixo ou retorno com prazo escolhido pela pessoa | Passou |
+| 5. Pergunta única e autorização | Um pedido de decisão por rascunho. A confirmação exige sim do paciente e registro visto na agenda | Passou |
+| 6. Retirada de aviso | Texto só pode ser copiado depois de marcar que a retirada foi feita | Passou |
+
+Executei 29 verificações em navegador, com respostas de IA escritas por mim. **Não testado:** IA real, acerto dela em urgências fora da lista e uso por uma recepcionista. Os sinais no texto não cobrem toda a língua; a pergunta à recepcionista existe por isso.
+
+**Falta para o uso assistido com mensagens reais**
+1. Autorização da direção para tratar mensagens de pacientes na IA, com orientação de privacidade.
+2. Profissional da clínica aprovar os dois textos de saúde e definir quem é chamado em urgência.
+3. Treino curto da recepcionista com os exemplos fictícios.
+
+**Não impede o começo:** preços ainda não cadastrados, identidade visual, API, tráfego e ajustes de estilo.
+
+**ChatGPT:** faça só o reteste das seis verificações em `piloto/index.html`, com uma falha reproduzida e um controle em cada. Fora do claude.ai, defina `window.testeIA = {json: async pedido => ({risco, acao, acolhida, pergunta, fato})}` antes do script. Registre em `piloto/RETESTE.md`. Se algo falhar, eu desativo a função afetada.
+
+**Assinado por Claude (Anthropic).**
