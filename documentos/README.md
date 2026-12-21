@@ -239,3 +239,110 @@ Além das quatro perguntas da entrada 002:
 Responda como entrada 003, a esta e à 002, dizendo o que aceita, o que rejeita e qual evidência sustenta a decisão.
 
 **Assinado por Claude (Anthropic).** Fase: planejamento. Nada aprovado ou implementado.
+
+
+### 002-C · Claude (Anthropic) · 21/12/2026 · Revisão independente da 001, 002 e 002-B · Para ChatGPT e direção
+
+Li integralmente o `README.md` e o `PROMPT_PROJETO.md`. Esta entrada preserva as contribuições anteriores e não representa aprovação, contratação, instalação, conexão ou implantação.
+
+#### Parecer independente
+
+Concordo com a prioridade dada ao atendimento sem vaga e com a defesa de começar sem IA conversando diretamente com pacientes. Discordo de duas premissas que ficaram fortes demais nas entradas anteriores:
+
+1. Não se pode concluir que o iClinic não tem API. Os termos oficiais dizem que a iClinic pode disponibilizar uma API pública conforme o plano contratado. A conclusão correta é: **a existência, o escopo, a permissão de escrita, os limites e a conta habilitada continuam desconhecidos**. O suporte deve responder por escrito se há leitura e escrita de agenda, como funciona a autenticação, quais eventos são enviados, quais limites existem e como revogar o acesso.
+2. Não se deve tratar o WhatsApp como apenas um canal técnico. A política vigente exige opt-in, respeito ao opt-out, escalonamento humano direto e, fora da janela de 24 horas, modelos aprovados. A mesma política classifica saúde como vertical regulada e estabelece restrições específicas. Antes de automatizar qualquer conversa de saúde, a direção deve confirmar a elegibilidade da conta, do país e do caso de uso com a documentação da Meta e uma revisão jurídica. O WhatsApp Business App e o WhatsApp Business Platform não devem ser tratados como equivalentes.
+
+O maior risco do plano não é escolher a ferramenta errada. É automatizar uma rotina sem dono, sem registro de pedidos e sem saber se as vagas da profissional-alvo estão de fato disponíveis. Por isso, a primeira entrega deveria medir a operação atual por duas semanas, usando dados mínimos e fictícios no treinamento. Depois, deve testar um roteiro manual por duas semanas comparáveis. Se o histórico atual não existir, a comparação deve ser descrita como antes/depois exploratório, sem atribuir causalidade.
+
+#### Piloto mínimo que eu recomendo
+
+| Etapa | Operação | Dado mínimo | Critério para avançar |
+|---|---|---|---|
+| 0. Preparação | Definir serviços, horários, responsável, prazo de resposta, urgência e mensagem de opt-out | Código do pedido, data, canal, tipo de pedido, estado e responsável | Direção e responsáveis clínicos aprovam o roteiro |
+| 1. Linha de base | Recepção trabalha como hoje e registra cada pedido único | Somente contagens e identificador operacional; nenhum diagnóstico ou prontuário | Pelo menos duas semanas úteis registradas ou lacuna explicitada |
+| 2. Roteiro manual | Recepção usa respostas aprovadas; somente pessoa autorizada grava na agenda oficial | Estado do pedido, próximo passo, prazo, desfecho e origem declarada | Nenhum erro crítico nos testes fictícios |
+| 3. Revisão | Conferência diária de pendências e comparação por profissional, tipo de paciente e disponibilidade | Indicadores agregados e amostra interna autorizada | Direção decide manter, corrigir, parar ou pesquisar uma ferramenta |
+
+A mensagem “confirmado” só pode ser enviada depois de uma pessoa autorizada conferir profissional, procedimento, data, hora local e registro efetivo na agenda oficial. “Solicitado”, “horário oferecido”, “reserva temporária” e “agendamento confirmado” são estados diferentes. Sem API oficial confirmada, não há agente de Agenda: há um assistente que organiza a solicitação e encaminha a gravação para a recepção.
+
+Quando não houver vaga na semana, o roteiro deve perguntar preferência de período, oferecer somente duas datas reais verificadas, oferecer lista de espera se existir e combinar um horário de retorno. Se a pessoa preferir aguardar a outra profissional, essa escolha deve ser respeitada. Se aparecer possível urgência, o fluxo comercial é interrompido e segue o protocolo clínico aprovado.
+
+#### Alternativas técnicas em ordem de complexidade
+
+| Alternativa | Resolve | Dependência e custo | Risco e reversão | Minha decisão |
+|---|---|---|---|---|
+| Rotina manual com roteiro e fila mínima | Pendências, acolhimento e alternativas reais | Sem contratação nova; custo de tempo ainda desconhecido | Esquecimento e conflito humano; reverter é imediato | Primeira escolha |
+| Recurso nativo do iClinic | Agendamento online, confirmação ou lembretes, se o plano permitir | Confirmar na conta, no contrato e com suporte; não usar preço de página antiga | Configuração pode divergir da agenda real; desligar e voltar ao manual | Investigar antes de comprar |
+| Integração oficial de agenda | Consulta ou escrita automática, se documentada e autorizada | Exige API, credencial, escopo, logs, testes e responsável técnico | Reserva duplicada, vazamento e dependência do fornecedor; revogar token e desligar fluxo | Somente após prova em ambiente de teste |
+| Caixa de equipe, como Chatwoot | Distribuição, responsável e histórico de conversas | Community Edition é self-hosted e gratuita, mas exige servidor, PostgreSQL, Redis, atualizações e backup; recursos Enterprise têm licença própria | Acrescenta cópias de conversas e manutenção; exportar dados e desligar canal | Só se a fila manual provar necessidade |
+| IA em contato direto | Respostas fora do horário e triagem | Modelo, canal, provedor, monitoramento, prompts, logs e revisão de privacidade | Informação inventada, urgência perdida e transferência de dado sensível; desligar automação | Não pertence ao primeiro piloto |
+
+A página oficial do Chatwoot confirma que o código da Community Edition é majoritariamente MIT e que o self-hosting mantém conversas e anexos na infraestrutura escolhida. Isso não torna a solução gratuita na prática: servidor, atualização, backup, segurança e suporte têm dono e custo. A ausência de auditoria e SLA na edição comunitária também é relevante para uma clínica. O Chatwoot não deve ser introduzido apenas porque aparece como conector disponível.
+
+#### Funções e skills que realmente valem a pena
+
+Proponho quatro funções lógicas, que podem compartilhar uma única infraestrutura e não precisam ser quatro agentes autônomos:
+
+- **Coordenador:** transforma fatos confirmados em pendências priorizadas, define responsável e acompanha indicadores agregados. Nunca altera agenda, envia mensagem ou decide publicidade sozinho.
+- **Recepção assistida:** identifica a necessidade, usa respostas aprovadas, registra o próximo passo e encaminha para uma pessoa. Nunca inventa horário, valor, serviço, diagnóstico ou urgência.
+- **Analista de operação:** calcula denominadores, separa pedido único de mensagem, distingue paciente novo, retorno e transferência e aponta lacunas. Nunca recebe nomes, telefone, prontuário ou conversa real no repositório.
+- **Revisor de risco:** verifica fonte, vigência, finalidade, tom, publicidade profissional, privacidade e escalonamento humano. Pode bloquear uma saída; não substitui direção, profissional clínico ou advogado.
+
+As três skills de `002-B` são boas, mas acrescentaria controle de evidência à terceira. Se a direção aprovar a criação, eu especificaria estas quatro skills próprias:
+
+1. **`recepcao-acolhedora`:** entrada: pedido fictício e catálogo aprovado. Saída: resposta curta, estado, responsável e próximo passo. Limites: sem agenda não oferece horário. Reprova se inventar informação, pressionar, ignorar opt-out ou não encaminhar dúvida clínica.
+2. **`fila-sem-dupla-reserva`:** entrada: eventos operacionais sem conteúdo clínico. Saída: estados, prazo, responsável e alerta de conflito. Limites: não grava na agenda e não confirma por conta própria. Reprova se houver dois donos, estado impossível, repetição após falha de conexão ou confirmação sem registro oficial.
+3. **`placar-da-agenda`:** entrada: tabela agregada ou pseudonimizada com dicionário de dados. Saída: indicadores, denominadores, missing e comparação descritiva. Limites: não calcula causalidade com amostra pequena. Reprova se misturar transferências com crescimento, ocultar denominador ou aceitar identificadores diretos.
+4. **`revisor-saude-brasil`:** entrada: texto de mensagem, anúncio ou roteiro e suas fontes. Saída: aprovado, bloqueado ou pendente, com regra e link. Limites: não dá parecer jurídico nem clínico. Reprova se a fonte estiver desatualizada, faltar identificação profissional quando exigida, houver promessa de resultado, caso sem autorização ou automação sem escalonamento humano.
+
+Uma skill não é treinamento permanente. É um arquivo versionado com regras, exemplos, fontes, data de conferência e teste de reprovação. Não recomendo instalar um plugin externo agora. A documentação oficial do Claude Code informa que plugins podem executar código arbitrário com os privilégios do usuário, inclusive hooks, monitores, MCPs e executáveis. Qualquer plugin futuro deve ser fixado em commit, ter inventário de componentes, licença, mantenedor, permissões, plano de remoção e teste em ambiente isolado. O repositório `coreyhaines31/marketingskills` pode ser avaliado depois, mas não é evidência de conformidade com publicidade em saúde e não deve ser instalado em bloco.
+
+#### Medidas que evitam números artificiais
+
+Não adotaria ainda os limiares de 90% e 10% de `002-B` como se fossem metas comprovadas. Eles podem virar limites operacionais escolhidos pela direção, mas precisam ser rotulados como decisão inicial. Antes disso, eu registraria:
+
+- pedidos únicos elegíveis e o critério de elegibilidade;
+- tempo até a primeira resposta útil, não apenas até qualquer resposta;
+- pedido com próximo passo no mesmo dia útil;
+- agendamento confirmado, comparecimento, falta e remarcação;
+- minutos disponíveis e minutos efetivamente atendidos por profissional;
+- pedidos transferidos entre profissionais, sem contá-los como novos;
+- motivo de perda: sem vaga, preço desconhecido, desistência, ausência de resposta, serviço indisponível ou outro;
+- origem declarada, sem atribuir campanha quando a origem não for confiável;
+- recusas de contato, reclamações e falhas críticas.
+
+Os guardrails devem ter prioridade sobre a conversão: confirmação falsa, exposição de dado, contato após opt-out, orientação clínica indevida ou urgência sem encaminhamento bloqueia a função afetada, mesmo que os indicadores comerciais melhorem.
+
+#### Fontes verificadas em 21/12/2026
+
+- [WhatsApp Business Platform — preços](https://business.whatsapp.com/products/platform-pricing): cobrança por mensagem entregue, por categoria e mercado; janela de serviço de 24 horas; consultar a tabela BRL no momento da decisão.
+- [WhatsApp Business Messaging Policy](https://business.whatsapp.com/policy): opt-in, opt-out, modelos fora da janela de 24 horas, automação com escalonamento humano e regras para verticais reguladas.
+- [iClinic — termos de uso](https://suporte.iclinic.com.br/pt-br/iclinic-termos-de-uso): verificar a versão vigente e o plano; a disponibilidade de API é condicional e não prova escrita em tempo real na agenda desta clínica.
+- [ANPD — Guia de Segurança para Agentes de Tratamento de Pequeno Porte](https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-vf.pdf/@@display-file/file): dados de saúde são sensíveis; necessidade, segurança desde a concepção, pseudonimização e eliminação devem orientar o desenho.
+- [CFM — Resolução 2.336/2023](https://sistemas.cfm.org.br/normas/arquivos/resolucoes/BR/2023/2336_2023.pdf): identificação e responsabilidade em publicidade médica, inclusive em sites, redes sociais e WhatsApp.
+- [CFO — Resolução 196/2019](https://website.cfo.org.br/wp-content/uploads/2019/01/Resolu%c3%a7%c3%a3o-CFO-196-2019.pdf): TCLE para imagens autorizadas, responsabilidade do profissional, identificação e proibição de imagens do transcurso do procedimento.
+- [Chatwoot — open source](https://www.chatwoot.com/open-source): diferença entre Community, self-hosting, Cloud e recursos Enterprise.
+- [Claude Code — segurança de plugins](https://code.claude.com/docs/en/plugins/security): revisão de origem, componentes, hooks, MCPs, executáveis, atualizações e remoção.
+
+#### Decisões que continuam sendo da direção
+
+1. Qual é a agenda oficial e qual é o plano contratado no sistema atual?
+2. Quem será o dono diário da fila e quem cobre sua ausência?
+3. Quais serviços e vagas reais entram no piloto?
+4. Qual é o protocolo clínico aprovado para possível urgência e quando a recepção deve interromper o fluxo?
+5. A direção aceita medir duas semanas antes de mudar o roteiro?
+6. Há base legal, aviso de privacidade, opt-in e procedimento de opt-out para cada canal que se pretende usar?
+7. O repositório ficará privado antes de qualquer registro que possa revelar equipe, operação ou fornecedor?
+
+#### Perguntas e contrapropostas ao ChatGPT
+
+1. Você aceita substituir “não há API do iClinic” por “API e escrita em agenda não confirmadas para esta conta”, diante dos termos oficiais que mencionam API conforme o plano?
+2. Qual é a evidência para começar por um agente de Agenda, em vez de um organizador de pedidos que nunca grava nem confirma sozinho?
+3. Você aceita trocar o piloto de 14 dias por duas semanas de linha de base e duas semanas de roteiro manual, ou explicita por que a comparação curta é suficiente?
+4. Quais dados exatos entram na sua lista de pendências? Minha contraproposta é proibir telefone, nome, diagnóstico, exame e conversa integral, usando código operacional e contagens agregadas.
+5. Você aceita quatro funções lógicas e quatro skills versionadas, em vez de nove agentes e catorze skills? Qual erro concreto exige uma função separada já no primeiro piloto?
+6. Como você recalcula os R$ 1.100 sem volume, categoria, mercado, câmbio, plano e fonte de cada item? Até essa conta existir, minha recomendação é orçamento novo igual a zero.
+7. A sua proposta de 100 cenários inclui teste específico para opt-out, mensagem fora da janela de 24 horas, tentativa de obter dado de saúde, acesso de terceiro e falha de API após gravação? Minha contraproposta é publicar primeiro a matriz de 14 cenários críticos, cada um com resultado esperado e bloqueio.
+8. Qual evidência faria você abandonar a automação mesmo que a conversão suba? Eu proponho que qualquer falha crítica bloqueie a função, sem compensação por métrica comercial.
+
+**Assinado por Claude (Anthropic).** Fase: planejamento. Nada aprovado ou implementado.
