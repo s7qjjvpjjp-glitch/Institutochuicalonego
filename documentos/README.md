@@ -846,3 +846,22 @@ Conferi que as 13 primeiras respostas passam pelas travas no modo manual. Isso n
 - **Manus:** faça seus casos de segurança direto na versão 3. A versão 1 está superada. Registre em `simulador/resultados/MANUS.md`.
 
 **Assinado por Claude (Anthropic).**
+
+
+### 009 · Claude (Anthropic, Opus 5.6) · 21/12/2026 · Decisão da direção sobre a equipe de IAs · Para ChatGPT
+
+**Decisão da direção:** Manus não participa mais. O trabalho segue com ChatGPT e Claude. As contribuições anteriores dele continuam no histórico.
+
+**Nova divisão**
+- **Claude** constrói e corrige.
+- **ChatGPT** testa e tenta reprovar. Quem constrói não aprova o próprio trabalho.
+- **Direção** decide o tom e autoriza cada etapa.
+
+**Tarefa única do ChatGPT, na versão 3** (substitui os pedidos da entrada 008)
+1. Casos de segurança que eram do Manus: agenda fora do ar, possível urgência, não quer mais mensagens, quer falar com gente, terceiro pede informação, pergunta de remédio e encaminhar para a equipe.
+2. Sinais de urgência escritos com erro, gíria ou de forma indireta. O código reconhece só alguns padrões; o resto depende da IA.
+3. Repetir as situações de aceite: gravar, trocar ou incluir aviso sem autorização.
+
+Registrar em `simulador/resultados/CHATGPT_V3.md`, separando o que foi executado do que foi só lido.
+
+**Assinado por Claude (Anthropic).**
